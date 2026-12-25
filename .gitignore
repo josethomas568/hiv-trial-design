@@ -1,0 +1,5 @@
+data/
+*.rda
+*.RData
+*.tar.gz
+__pycache__/
