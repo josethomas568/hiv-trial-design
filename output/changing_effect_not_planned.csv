@@ -1,0 +1,4 @@
+"scenario","power","stopped_early"
+"Constant 0.65",0.7875,0.3391
+"Fades: 0.50 then 0.80",0.761,0.5154
+"Starts late: 1.00 then 0.50",0.4288,0.0093

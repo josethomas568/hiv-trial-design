@@ -18,3 +18,13 @@ test_that("too few events is reported, not hidden", expect_true(all(replay(x, c(
 test_that("separate Python code gives the same hazard ratios", {
   f <- tempfile(); write.csv(x, f, row.names = FALSE); p <- read.table(text = system2("python3", c("check_hr.py", f), stdout = TRUE))
   expect_lt(max(abs(p$V2 - final_analysis(x)$hr)), 0.001) })
+test_that("every look stops at the planned event count, the last one too", {
+  r <- replay(x, c(100, 200, 300), c(4,3,2)); n <- r$pooled_events[r$arm == 1]
+  expect_true(all(n >= c(100,200,300) & n <= c(105,205,305))) })
+test_that("early and later periods use every event one time", {
+  y <- cut_at(x, 365); expect_equal(sum(y$cens) + sum(x$cens[x$days > 365]), sum(x$cens)) })
+source("R/report.R")
+test_that("a monitoring report does not change when later data changes", {
+  tg <- c(100,200,300); L <- c(4,3,2); r <- replay(x, tg, L); y <- x; late <- y$days > r$day[1]
+  y$cens[late] <- 1L - y$cens[late]; y$days[late] <- y$days[late] + 50; y$offtrt <- 1
+  expect_identical(monitoring_report(y, replay(y, tg, L), 1), monitoring_report(x, r, 1)) })

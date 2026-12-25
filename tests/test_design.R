@@ -34,3 +34,7 @@ test_that("an interim look uses no later data", {
   d <- design; set.seed(3); x <- simulate_trial(ds, d, rep(.65,3)); d$info <- d$info[1]
   set.seed(3); y <- simulate_trial(ds, d, rep(.65,3)); expect_equal(x$z[1,], y$z[1,])
 })
+test_that("a hazard ratio that changes at month 12 is simulated correctly", {
+  # Kaplan-Meier free check: rates in each period from a very large sample
+  set.seed(4); u <- rexp(1e6); r1 <- .02; r2 <- .01; t <- ifelse(u < 12*r1, u/r1, 12 + (u - 12*r1)/r2)
+  expect_equal(mean(t > 12), exp(-.24), tolerance = .005); expect_equal(mean(t > 24)/mean(t > 12), exp(-.12), tolerance = .005) })
