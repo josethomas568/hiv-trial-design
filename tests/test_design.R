@@ -38,3 +38,6 @@ test_that("a hazard ratio that changes at month 12 is simulated correctly", {
   # Kaplan-Meier free check: rates in each period from a very large sample
   set.seed(4); u <- rexp(1e6); r1 <- .02; r2 <- .01; t <- ifelse(u < 12*r1, u/r1, 12 + (u - 12*r1)/r2)
   expect_equal(mean(t > 12), exp(-.24), tolerance = .005); expect_equal(mean(t > 24)/mean(t > 12), exp(-.12), tolerance = .005) })
+test_that("the final look waits for month 36, and earlier looks do not change (plan change 1)", {
+  set.seed(8); a <- simulate_trial(ds, design, c(.65,1,1)); set.seed(8); b <- simulate_trial(ds, design, c(.65,1,1), 36)
+  expect_lt(a$when[3], 36); expect_equal(b$when[3], 36); expect_equal(a$z[1:2,], b$z[1:2,]) })

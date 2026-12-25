@@ -1,7 +1,8 @@
 # Sample size and monitoring limits. No patient data is used here.
 design <- list(alpha_family = 0.05, n_comp = 3, power = 0.80, hr = 0.65,
                p_control_3y = 0.30, accrual = 12, total = 36, loss_year = 0.05,
-               info = c(1/3, 2/3, 1), arms = 4)
+               info = c(1/3, 2/3, 1), arms = 4,
+               min_final_month = 36)      # plan version 1.1, change 1
 design$alpha <- design$alpha_family / design$n_comp
 
 # Schoenfeld: events needed in the two arms together (1:1 allocation)

@@ -17,7 +17,7 @@
 | Control event rate | 30% at 3 years (assumption) |
 | Accrual and follow-up | 12 months of uniform accrual, then 24 months of follow-up |
 | Loss to follow-up | 5% per year (assumption) |
-| Interim looks | Two interim looks and one final look, at 1/3, 2/3 and all of the planned events |
+| Interim looks | Two interim looks and one final look, at 1/3, 2/3 and all of the planned events. The final look also waits for month 36 (plan version 1.1) |
 | Monitoring limits | O'Brien-Fleming type (Lan-DeMets spending), for benefit or harm |
 | Safety | A real trial must collect adverse events. The public data has none, so this project cannot report safety |
 

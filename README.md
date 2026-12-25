@@ -1,6 +1,6 @@
 # Design and monitoring of a four-arm HIV trial
 
-**First complete draft, December 24, 2026 (started the same day).** A portfolio exercise with the question, arms and public data of ACTG 175 (2,139 patients). It is not the real protocol, and the author did not work on the trial. `docs/SAP.md` was committed before the patient data was downloaded.
+**First complete draft, December 24, 2026 (started the same day).** A portfolio exercise with the question, arms and public data of ACTG 175 (2,139 patients). It is not the real protocol, and the author did not work on the trial. Version 1.0 of `docs/SAP.md` was committed before the patient data was downloaded.
 
 ## Result
 All three other regimens had less disease progression than zidovudine alone. This **reproduces a published result**; it is not a discovery.
@@ -21,22 +21,24 @@ Read the board reports: [look 1](docs/MONITORING_REPORT_look1.md), [look 2](docs
 ## Design
 - Three comparisons against zidovudine, hazard ratio 0.65, 80% power each, 5% family-wise error.
 - 228 events for each comparison, 560 patients per arm, 2,240 in total.
-- Three looks at 138, 276 and 413 pooled events. Limits for |Z|: 4.422, 3.028, 2.412.
+- Three looks at 138, 276 and 413 pooled events; the last look also waits for month 36. Limits for |Z|: 4.422, 3.028, 2.412.
 
 ## Checks by simulation (10,000 simulated trials for each scenario)
 These numbers describe the design. They are not patient results.
 
 | Check | Pass mark | Result | Pass? |
 |---|---|---|---|
-| Power for each comparison | 78% to 82% | 79.4%, 79.7%, 79.4% | Yes |
-| Family-wise error | 5.4% or less | 4.3% | Yes |
+| Power for each comparison | 78% to 82% | 80.1%, 80.4%, 80.0% | Yes |
+| Family-wise error | 5.4% or less | 4.85% | Yes |
 | Limits against `rpact` | less than 0.01 | less than 0.01 | Yes, after a correction (below) |
 | Randomization imbalance | 2 or less | 2 | Yes |
 | Hazard ratios, R against Python | less than 0.001 | less than 0.00000001 | Yes |
 
 **Corrections, December 24, 2026.** (1) The first version applied the spending function to both sides together. The standard method applies it to each side. The `rpact` test failed and showed the error. (2) The first run on patient data used all 521 events at look 3. The plan says 413. The code now follows the plan; all three comparisons cross the limit in both versions.
 
-**Weak points, both not planned.** (1) If only one drug works, the pooled event count fills early and power falls to 70%. A rule that also waits until month 36 for the final look brings it back to 79%, with a family-wise error of 4.9% when no drug works. The plan has not changed. (2) If the drugs start to work only after one year, power falls to 43%. If the effect fades after one year, power is 76%.
+**Improvement, plan version 1.1 (December 24, 2026).** In version 1.0, the pooled event count alone set the final look. If only one drug works, that look comes too early and power for the drug is 70%. The final look now also waits for month 36, and power is 80%. We adopted this after the patient data was analyzed, but it does not use that data, and the replay on patient data does not change. Version 1.0 results: power 79.4%, 79.7% and 79.4%; family-wise error 4.3%.
+
+**Remaining weak point (not planned).** If the drugs start to work only after one year, power falls to 52%. If the effect fades after one year, power is 76%.
 
 ## Limits
 - We knew the published result and the size of the public file before we wrote the plan.

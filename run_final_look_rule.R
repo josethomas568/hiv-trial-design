@@ -1,4 +1,4 @@
-# NOT PLANNED (added Dec 24, 2026, after the first simulation): when only one drug
+# Not planned in version 1.0; the reason for change 1 in version 1.1: when only one drug
 # works, the pooled count fills fast and the final look comes too early.
 # Option: the final look also waits until month 36.
 for (f in c("design","randomize","simulate")) source(file.path("R", paste0(f, ".R")))

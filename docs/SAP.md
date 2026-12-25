@@ -1,6 +1,6 @@
 # Statistical analysis plan
 
-Version 1.0, December 24, 2026. Written before any code was run on patient data, and before the patient data was downloaded.
+Version 1.1, December 24, 2026. Version 1.0 was written before the patient data was downloaded. Version 1.1 adds one change (section 9), made **after** the patient data was analyzed.
 
 ## 1. What was already known
 - ACTG 175 is published. We knew that the three other regimens did better than zidovudine alone. The final analysis is thus a **reproduction, not a new discovery**.
@@ -46,4 +46,8 @@ Stratified permuted blocks of 4 and 8 in random order, fixed seed. It is a demon
 Simulations: 10,000 trials for each scenario, fixed seed. A failed mark is reported as failed. Marks do not change after the result is seen.
 
 ## 9. Changes to this plan
-None.
+**Change 1, December 24, 2026 (version 1.1).** The final look waits for the planned pooled events **and** for month 36 after the first enrollment.
+- Reason: if only one drug works, the pooled count fills early and power for that drug falls to 70%. The simulation showed this before the patient data was downloaded.
+- The change was adopted after the patient data was analyzed. It does not use that data and does not change the limits.
+- The replay on patient data does not change: the file has no enrollment dates, so month 36 cannot be found.
+- Pass marks 1 and 2 stay the same and are checked again with the new rule. The version 1.0 results stay in `output/operating_characteristics_v1.0.csv`.
