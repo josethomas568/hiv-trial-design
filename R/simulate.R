@@ -4,7 +4,8 @@ logrank_z <- function(time, event, trt) {               # trt: TRUE for active. 
   r <- n:1; r1 <- rev(cumsum(rev(g))); p <- r1/r         # continuous times: no ties
   sum((g - p)[e]) / sqrt(sum((p*(1-p))[e]))
 }
-simulate_trial <- function(ds, d, hr) {                  # hr: three active arms
+# min_final: earliest month for the final look (0 = pooled event count only, as planned)
+simulate_trial <- function(ds, d, hr, min_final = 0) {   # hr: three active arms
   n <- ds$n_arm; arm <- rep(0:3, each = n); N <- length(arm)
   entry <- runif(N, 0, d$accrual)
   ev <- rexp(N, ds$rate0 * c(1, hr)[arm + 1]); lo <- rexp(N, ds$loss)
@@ -12,15 +13,17 @@ simulate_trial <- function(ds, d, hr) {                  # hr: three active arms
   target <- ceiling(d$info * ds$events_total)
   z <- matrix(NA, length(target), 3); when <- numeric(length(target))
   for (k in seq_along(target)) {
-    cut <- when[k] <- cal[min(target[k], length(cal))]
+    cut <- cal[min(target[k], length(cal))]
+    if (k == length(target)) cut <- max(cut, min_final)
+    when[k] <- cut
     x <- pmin(ev, lo, cut - entry); e <- seen & (entry + ev <= cut); keep <- entry < cut
     for (a in 1:3) { i <- keep & (arm == 0 | arm == a); z[k, a] <- logrank_z(x[i], e[i], arm[i] == a) }
   }
   list(z = z, when = when)
 }
-run_scenario <- function(ds, d, hr, n_sim, seed) {
+run_scenario <- function(ds, d, hr, n_sim, seed, min_final = 0) {
   set.seed(seed)
-  r <- lapply(seq_len(n_sim), function(i) simulate_trial(ds, d, hr))
+  r <- lapply(seq_len(n_sim), function(i) simulate_trial(ds, d, hr, min_final))
   K <- length(d$info)
   benefit <- vapply(r, function(x) apply(x$z < -ds$z, 2, any), logical(3))
   cross <- vapply(r, function(x) apply(abs(x$z) > ds$z, 2, any), logical(3))
